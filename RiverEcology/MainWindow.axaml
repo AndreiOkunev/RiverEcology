@@ -5,5 +5,62 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="RiverEcology.MainWindow"
         Title="RiverEcology">
-    Welcome to Avalonia!
+    <ScrollViewer>
+    <StackPanel Margin="30" Spacing="12">
+
+        <TextBlock Text="River Ecology"
+                   FontSize="32"
+                   FontWeight="Bold"
+                   Foreground="#174C3D"
+                   HorizontalAlignment="Center"/>
+
+        <TextBlock Text="Оценка экологической нагрузки на реку"
+                   FontSize="16"
+                   Foreground="#49766B"
+                   HorizontalAlignment="Center"/>
+
+
+        <TextBlock Text="Название реки:"
+                   FontWeight="SemiBold"/>
+
+        <TextBox x:Name="RiverName"/>
+
+        <TextBlock Text="Протяжённость реки (км):"
+                   FontWeight="SemiBold"/>
+
+        <TextBox x:Name="RiverLength"/>
+
+        <TextBlock Text="Количество предприятий:"
+                   FontWeight="SemiBold"/>
+
+        <TextBox x:Name="EnterpriseCount"/>
+
+        <Button x:Name="CalculateButton"
+                Content="Рассчитать"
+                Background="#19765F"
+                Foreground="White"
+                FontSize="16"
+                Height="40"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Center"
+                CornerRadius="8"/>
+
+        <Border Background="#D7E9DF"
+                CornerRadius="8"
+                Padding="15">
+
+            <StackPanel Spacing="8">
+
+                <TextBlock Text="Результат:"
+                           FontWeight="Bold"
+                           Foreground="#174C3D"/>
+                <TextBlock x:Name="ResultText"
+                           TextWrapping="Wrap"/>
+
+            </StackPanel>
+
+        </Border>
+
+    </StackPanel>
+</ScrollViewer>
 </Window>
