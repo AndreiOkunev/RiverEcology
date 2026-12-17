@@ -35,6 +35,25 @@
 
         <TextBox x:Name="EnterpriseCount"/>
 
+        <TextBlock Text="Выберите операцию:"
+           FontWeight="SemiBold"/>
+
+            <RadioButton x:Name="DensityRadio"
+             GroupName="Operation"
+             Content="Количество предприятий на 100 км русла"
+             IsChecked="True"/>
+
+            <RadioButton x:Name="PollutionRadio"
+             GroupName="Operation"
+             Content="Уровень загрязнённости (%)"/>
+
+            <RadioButton x:Name="CategoryRadio"
+             GroupName="Operation"
+             Content="Категория экологической нагрузки"/>
+            
+            <CheckBox x:Name="CoefficientCheck"
+                      Content="Учитывать повышенный коэффициент для крупных предприятий"/>
+
         <Button x:Name="CalculateButton"
                 Content="Рассчитать"
                 Background="#19765F"
