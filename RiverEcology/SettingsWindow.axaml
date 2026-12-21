@@ -1,0 +1,60 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="RiverEcology.SettingsWindow"
+        Title="Настройки"
+        Width="400"
+        Height="400"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Background="#F0FFF0">
+
+    <StackPanel Margin="25" Spacing="12">
+
+        <TextBlock Text="Параметры окна"
+                   FontSize="24"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"/>
+
+        <TextBlock Text="Цвет фона"
+                   FontSize="18"/>
+
+        <RadioButton x:Name="WhiteRadio"
+                     Content="Белый"
+                     GroupName="Color"
+                     IsChecked="True"/>
+
+        <RadioButton x:Name="GreenRadio"
+                     Content="Зелёный"
+                     GroupName="Color"/>
+
+        <RadioButton x:Name="GrayRadio"
+                     Content="Серый"
+                     GroupName="Color"/>
+
+        <TextBlock Text="Ширина главного окна"
+                   FontSize="18"/>
+
+        <TextBox x:Name="WidthBox"
+                 Text="700"
+                 Watermark="Введите ширину"/>
+
+        <TextBlock x:Name="ErrorText"
+                   Foreground="Red"/>
+
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Spacing="15">
+
+            <Button Content="Применить"
+                    Click="Apply_Click"
+                    Width="140"/>
+
+            <Button Content="Отмена"
+                    Click="Cancel_Click"
+                    Width="140"/>
+
+        </StackPanel>
+
+    </StackPanel>
+
+</Window>

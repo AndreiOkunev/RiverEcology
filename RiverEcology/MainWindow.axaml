@@ -4,35 +4,27 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="RiverEcology.MainWindow"
-        Title="RiverEcology">
+        Title="RiverEcology"
+        x:CompileBindings="False">
     <DockPanel>
 
     <Menu DockPanel.Dock="Top">
-    <MenuItem Header="Операции"/>
-    <MenuItem Header="Настройки"/>
+    <MenuItem Header="Операции">
+
+        <MenuItem Header="Количество предприятий на 100 км русла"
+                  Command="{Binding ShowDensity}"/>
+
+        <MenuItem Header="Уровень загрязнённости (%)"
+                  Command="{Binding ShowPollution}"/>
+
+        <MenuItem Header="Категория экологической нагрузки"
+                  Command="{Binding ShowCategory}"/>
+
+    </MenuItem>
+
+    <MenuItem Header="Настройки"
+              Command="{Binding Settings}"/>
 </Menu>
-
-<StackPanel DockPanel.Dock="Top"
-            Orientation="Horizontal"
-            Spacing="15"
-            Margin="15,5">
-
-    <TextBlock Text="Предприятий на 100 км"
-               FontWeight="Bold"
-               Cursor="Hand"
-               PointerPressed="Density_Click"/>
-
-    <TextBlock Text="Загрязнённость (%)"
-               FontWeight="Bold"
-               Cursor="Hand"
-               PointerPressed="Pollution_Click"/>
-
-    <TextBlock Text="Категория нагрузки"
-               FontWeight="Bold"
-               Cursor="Hand"
-               PointerPressed="Category_Click"/>
-
-</StackPanel>
 
     <ScrollViewer>
         <StackPanel Margin="30" Spacing="12">
@@ -51,20 +43,20 @@
             <TextBlock Text="Название реки:"
                        FontWeight="SemiBold"/>
 
-            <TextBox x:Name="RiverName"/>
+            <TextBox Text="{Binding RiverNameValue, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
 
             <TextBlock Text="Протяжённость реки (км):"
                        FontWeight="SemiBold"/>
 
-            <TextBox x:Name="RiverLength"/>
+            <TextBox Text="{Binding RiverLengthValue, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
 
             <TextBlock Text="Количество предприятий:"
                        FontWeight="SemiBold"/>
 
-            <TextBox x:Name="EnterpriseCount"/>
+            <TextBox Text="{Binding EnterpriseCountValue, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
 
-            <CheckBox x:Name="CoefficientCheck"
-                      Content="Учитывать повышенный коэффициент для крупных предприятий"/>
+            <CheckBox Content="Учитывать повышенный коэффициент для крупных предприятий"
+                      IsChecked="{Binding UseCoefficient, Mode=TwoWay}"/>
 
             <Border Background="#D7E9DF"
                     CornerRadius="8"
@@ -76,7 +68,7 @@
                                FontWeight="Bold"
                                Foreground="#174C3D"/>
 
-                    <TextBlock x:Name="ResultText"
+                    <TextBlock Text="{Binding Result}"
                                TextWrapping="Wrap"/>
 
                 </StackPanel>
