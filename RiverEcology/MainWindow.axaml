@@ -5,6 +5,12 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="RiverEcology.MainWindow"
         Title="RiverEcology">
+    <DockPanel>
+
+    <Menu DockPanel.Dock="Top">
+        <MenuItem Header="Операции"/>
+        <MenuItem Header="Настройки"/>
+    </Menu>
     <ScrollViewer>
     <StackPanel Margin="30" Spacing="12">
 
@@ -62,7 +68,8 @@
                 Height="40"
                 HorizontalAlignment="Stretch"
                 HorizontalContentAlignment="Center"
-                CornerRadius="8"/>
+                CornerRadius="8"
+                Click="CalculateButton_Click"/>
 
         <Border Background="#D7E9DF"
                 CornerRadius="8"
@@ -82,4 +89,5 @@
 
     </StackPanel>
 </ScrollViewer>
+</DockPanel>
 </Window>
