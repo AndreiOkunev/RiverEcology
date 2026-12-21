@@ -5,7 +5,8 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="RiverEcology.MainWindow"
         Title="RiverEcology"
-        x:CompileBindings="False">
+        x:CompileBindings="False"
+        Icon="/Assets/river.ico">
     <DockPanel>
 
     <Menu DockPanel.Dock="Top">
